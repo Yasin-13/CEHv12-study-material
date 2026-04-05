@@ -12,6 +12,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Badge } from "@/components/ui/badge"
 import { useSpring, animated } from 'react-spring'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
+import { GiShieldReflect } from "react-icons/gi";
+
 
 const AnimatedNumber = ({ n }) => {
   const { number } = useSpring({
@@ -44,7 +46,7 @@ export function DashboardWithChart() {
 
   useEffect(() => {
     fetchPackets()
-    const interval = setInterval(fetchPackets, 10000) // Fetch packets every 3 seconds
+    const interval = setInterval(fetchPackets, 1000) // Fetch packets every 3 seconds
     return () => clearInterval(interval)
   }, [])
 
@@ -66,7 +68,10 @@ export function DashboardWithChart() {
     <div className="min-h-screen bg-gradient-to-b from-gray-900 to-gray-800 p-8 text-white">
       <div className="max-w-7xl mx-auto space-y-8">
         <div className="flex justify-between items-center">
-          <h1 className="text-5xl font-bold text-transparent text-white">
+
+          <h1 className="text-5xl flex gap-8 font-bold text-transparent text-white">
+          <GiShieldReflect size={60} />
+
             Network Intrusion Detection System
           </h1>
           <Button
